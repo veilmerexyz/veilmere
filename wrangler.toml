@@ -1,0 +1,7 @@
+name = "veilmere"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "HANDLES"
+id = "ecc4df5d0af64944a33bb8000da4eaa6"
