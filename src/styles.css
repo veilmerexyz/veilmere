@@ -1419,3 +1419,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .mnav h5 { padding: var(--s2) var(--s3) var(--s2); }
   .mnav a { padding: 8px var(--s3); }
 }
+/* Header CA and holder access keep their dark surface on hover and press (the global button hover is white) */
+@media (hover: hover) and (pointer: fine) {
+  button.ca-copy:hover:not(:disabled), .top button.chip:hover:not(:disabled) { background: var(--ink-2); border-color: var(--mute); color: var(--bone); }
+}
+button.ca-copy:active:not(:disabled), .top button.chip:active:not(:disabled) { background: var(--ink-2); color: var(--bone); transform: scale(0.98); }
