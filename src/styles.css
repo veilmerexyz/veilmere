@@ -1344,3 +1344,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .hm-prog-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s1); max-width: 240px; }
 .hm-prog-bar i { height: 4px; border-radius: 2px; background: var(--line-2); transition: background-color 240ms var(--out); }
 .hm-prog-bar i.on { background: var(--mark); }
+
+/* ---------- Header: MERE contract address, click to copy ---------- */
+.ca-copy { display: inline-flex; align-items: center; gap: var(--s2); min-height: 36px; padding: 0 var(--s3); background: transparent; color: var(--dim); border: 1px solid var(--line-2); border-radius: 8px; font: 400 var(--fs-13)/1 var(--sans); cursor: pointer; white-space: nowrap; transition: border-color 160ms var(--out), color 160ms var(--out); }
+.ca-copy .ca-k { color: var(--bone); font-weight: 500; }
+.ca-copy .ca-v { font-family: var(--mono); }
+.ca-copy .ca-s { color: var(--mute); min-width: 6ch; text-align: right; }
+.ca-copy:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ca-copy:hover { border-color: var(--mute); color: var(--bone); } }
+.ca-copy.wide { display: flex; width: 100%; margin-bottom: var(--s2); padding: var(--s3); white-space: normal; text-align: left; }
+.ca-copy.wide .ca-v { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+@media (max-width: 1100px) { .top .right > .ca-copy { display: none; } }

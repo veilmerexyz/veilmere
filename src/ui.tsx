@@ -149,6 +149,24 @@ function Menu({ name, items, path }: { name: string; items: MenuItem[]; path: st
 }
 
 /** Address goes to Reveal, a stock symbol goes to its token page. Press / anywhere to focus. */
+/* MERE contract address: shortened in the header, full on copy */
+function CaCopy({ wide = false }: { wide?: boolean }) {
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    if (!done) return
+    const t = window.setTimeout(() => setDone(false), 1600)
+    return () => clearTimeout(t)
+  }, [done])
+  const copy = () => { void navigator.clipboard.writeText(MERE_CA).then(() => setDone(true)) }
+  return (
+    <button type="button" className={`ca-copy ${wide ? 'wide' : ''}`} onClick={copy} aria-label={`Copy MERE contract address ${MERE_CA}`}>
+      <span className="ca-k">MERE</span>
+      <span className="ca-v">{wide ? MERE_CA : `${MERE_CA.slice(0, 6)}…${MERE_CA.slice(-4)}`}</span>
+      <span className="ca-s" aria-live="polite">{done ? 'Copied' : 'Copy'}</span>
+    </button>
+  )
+}
+
 function Search() {
   const [v, setV] = useState('')
   const ref = useRef<HTMLInputElement>(null)
@@ -197,18 +215,14 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
           </nav>
           <div className="right">
             <Search />
-            {s && s.block > 0 && <span className="blockno" title="Latest Robinhood Chain block this site has read">Block {num(s.block, 0)}</span>}
-            {MERE_CA && (
-              <button className="chip" onClick={() => void navigator.clipboard.writeText(MERE_CA)} title="Copy MERE contract address">
-                MERE {MERE_CA.slice(0, 6)}...{MERE_CA.slice(-4)}
-              </button>
-            )}
+            {MERE_CA ? <CaCopy /> : s && s.block > 0 && <span className="blockno" title="Latest Robinhood Chain block this site has read">Block {num(s.block, 0)}</span>}
             {MERE_CA && <Suspense fallback={null}><AccessPanel /></Suspense>}
             {X_URL && <a href={X_URL} className="xl">X</a>}
             {path !== '/reveal' && <Link to="/reveal" className="btn topcta">Check a wallet</Link>}
             <details className="mnav">
               <summary>Menu</summary>
               <div>
+                {MERE_CA && <CaCopy wide />}
                 {MENUS.map(([n, items]) => (
                   <div key={n}>
                     <h5>{n}</h5>
@@ -236,7 +250,6 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
             {MENUS.slice(0, 2).map(([n, items]) => <div key={n}><h4>{n}</h4>{items.map((i) => <Link key={i.to} to={i.to}>{i.label}</Link>)}</div>)}
             <div><h4>Resources</h4><Link to="/docs">Docs</Link><Link to="/api">API and MCP</Link><Link to="/agents">Agents</Link><Link to="/tokens">Token pages</Link><Link to="/whales">Whale feed</Link><Link to="/access">Holder access</Link><Link to="/changelog">Changelog</Link><Link to="/roadmap">Roadmap</Link>{X_URL && <a href={X_URL}>X</a>}</div>
           </div>
-          {MERE_CA && <div className="frow"><span className="ca">MERE CA: {MERE_CA}</span></div>}
         </div>
       </footer>
     </>
