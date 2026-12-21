@@ -589,11 +589,11 @@ function Visibility() {
             </tbody>
             <tbody className="same">
               <tr className="grp"><th colSpan={3} scope="rowgroup">What stays the same</th></tr>
-              <tr><th scope="row">Transaction hash and amount</th><td colSpan={2} className="both" data-h="Both">Public either way</td></tr>
-              <tr><th scope="row">Payer address</th><td colSpan={2} className="both" data-h="Both">Public either way</td></tr>
-              <tr><th scope="row">Your token approvals</th><td colSpan={2} className="both" data-h="Both">Public either way<small>until you revoke them</small></td></tr>
-              <tr><th scope="row">Your history before today</th><td colSpan={2} className="both" data-h="Both">Stays public either way</td></tr>
-              <tr><th scope="row">A first transfer from a wallet that knows you</th><td colSpan={2} className="both" data-h="Both">Links either way</td></tr>
+              <tr><th scope="row">Transaction hash and amount</th><td data-h="Reused">Public</td><td data-h="One-time">Public</td></tr>
+              <tr><th scope="row">Payer address</th><td data-h="Reused">Public</td><td data-h="One-time">Public</td></tr>
+              <tr><th scope="row">Your token approvals</th><td data-h="Reused">Public<small>until you revoke them</small></td><td data-h="One-time">Public<small>until you revoke them</small></td></tr>
+              <tr><th scope="row">Your history before today</th><td data-h="Reused">Stays public</td><td data-h="One-time">Stays public</td></tr>
+              <tr><th scope="row">A first transfer from a wallet that knows you</th><td data-h="Reused">Links</td><td data-h="One-time">Links</td></tr>
               <tr><th scope="row">The sweep, if gas came from your main wallet</th><td data-h="Reused">Not applicable</td><td data-h="One-time">Links<small>fund gas from a separate source</small></td></tr>
               <tr><th scope="row">A sweep to a wallet already known as yours</th><td data-h="Reused">Not applicable</td><td data-h="One-time">Links<small>sweep to a fresh wallet instead</small></td></tr>
             </tbody>
