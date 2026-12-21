@@ -65,7 +65,9 @@ p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
 img, svg { max-width: 100%; }
 code, pre, kbd, .mono, .m { font-family: var(--mono); font-size: 0.92em; }
-:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+/* no grey square on tap: it ignores rounded corners; pressed states below show the touch instead */
+html { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--bone); color: var(--ink-0); }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1374,3 +1376,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 }
 @keyframes m-sheet { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .mnav[open] > div { animation: none; } }
+
+/* pressed state for the header controls on touch */
+.mnav > summary { transition: background-color 120ms var(--out); }
+.mnav > summary:active, .mnav[open] > summary { background: var(--ink-2); }
