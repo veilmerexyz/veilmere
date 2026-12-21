@@ -236,10 +236,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
             {MENUS.slice(0, 2).map(([n, items]) => <div key={n}><h4>{n}</h4>{items.map((i) => <Link key={i.to} to={i.to}>{i.label}</Link>)}</div>)}
             <div><h4>Resources</h4><Link to="/docs">Docs</Link><Link to="/api">API and MCP</Link><Link to="/agents">Agents</Link><Link to="/tokens">Token pages</Link><Link to="/whales">Whale feed</Link><Link to="/access">Holder access</Link><Link to="/changelog">Changelog</Link><Link to="/roadmap">Roadmap</Link>{X_URL && <a href={X_URL}>X</a>}</div>
           </div>
-          <div className="frow">
-            <span>Independent, not affiliated with Robinhood. Reads public chain data. Not financial advice.</span>
-            {MERE_CA && <span className="ca">MERE CA: {MERE_CA}</span>}
-          </div>
+          {MERE_CA && <div className="frow"><span className="ca">MERE CA: {MERE_CA}</span></div>}
         </div>
       </footer>
     </>
