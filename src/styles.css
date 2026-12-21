@@ -1397,3 +1397,25 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .fixtab td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-13); color: var(--mute); margin-bottom: 2px; }
   .fixtab td.r .btn { margin-top: var(--s2); }
 }
+
+/* ---------- Header fit: CA, holder access, search and the action share one row without covering the menus ---------- */
+.top .chip { min-height: 36px; font: 400 var(--fs-13)/1 var(--sans); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .top .chip:hover { border-color: var(--mute); color: var(--bone); } }
+.top .ca-copy:not(.wide) .ca-v { min-width: 11ch; }
+.top .search input { width: 200px; }
+/* Below 1560 the menus fold into the Menu button before anything can overlap; search stays */
+@media (min-width: 1101px) and (max-width: 1560px) { .nav { display: none; } .mnav { display: block; } .mnav .ca-copy.wide { display: none; } }
+.top .acct { position: relative; display: block; }
+.top .acct-pop { top: calc(100% + var(--s2)); right: 0; width: 320px; display: grid; gap: var(--s3); padding: var(--s5); background: var(--ink-1); }
+.acct-pop h4 { margin: 0; font: 500 var(--fs-15)/1.3 var(--sans); color: var(--bone); }
+.acct-pop p { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--dim); }
+.acct-pop > button { width: 100%; }
+.acct-pop .acct-more { font-size: var(--fs-13); color: var(--dim); }
+@media (hover: hover) and (pointer: fine) { .acct-pop .acct-more:hover { color: var(--bone); } }
+.top .chip[aria-expanded="true"] { background: var(--ink-2); color: var(--bone); border-color: var(--mute); }
+@media (min-width: 1101px) and (max-width: 1560px) {
+  .mnav > div { width: min(1040px, calc(100vw - 2 * var(--s6))); max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2) var(--s4); padding: var(--s4) var(--s5) var(--s5); }
+  .mnav > div > div { min-width: 0; }
+  .mnav h5 { padding: var(--s2) var(--s3) var(--s2); }
+  .mnav a { padding: 8px var(--s3); }
+}

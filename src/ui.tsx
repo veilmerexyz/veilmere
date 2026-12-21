@@ -161,8 +161,8 @@ function CaCopy({ wide = false }: { wide?: boolean }) {
   return (
     <button type="button" className={`ca-copy ${wide ? 'wide' : ''}`} onClick={copy} aria-label={`Copy MERE contract address ${MERE_CA}`}>
       <span className="ca-k">MERE</span>
-      <span className="ca-v">{wide ? MERE_CA : `${MERE_CA.slice(0, 6)}…${MERE_CA.slice(-4)}`}</span>
-      <span className="ca-s" aria-live="polite">{done ? 'Copied' : 'Copy'}</span>
+      <span className="ca-v" aria-live="polite">{done ? 'Copied' : wide ? MERE_CA : `${MERE_CA.slice(0, 6)}…${MERE_CA.slice(-4)}`}</span>
+      {wide && <span className="ca-s">{done ? '' : 'Copy'}</span>}
     </button>
   )
 }
@@ -193,7 +193,7 @@ function Search() {
         ref.current?.blur()
       }}
     >
-      <input ref={ref} value={v} onChange={(e) => setV(e.target.value)} placeholder="Search a wallet or token" aria-label="Search a wallet address or a stock token symbol" spellCheck={false} />
+      <input ref={ref} value={v} onChange={(e) => setV(e.target.value)} placeholder="Wallet or token" aria-label="Search a wallet address or a stock token symbol" spellCheck={false} />
       <kbd>/</kbd>
     </form>
   )
@@ -220,7 +220,6 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
             <Search />
             {MERE_CA ? <CaCopy /> : s && s.block > 0 && <span className="blockno" title="Latest Robinhood Chain block this site has read">Block {num(s.block, 0)}</span>}
             {MERE_CA && <Suspense fallback={null}><AccessPanel /></Suspense>}
-            {X_URL && <a href={X_URL} className="xl">X</a>}
             {path !== '/reveal' && <Link to="/reveal" className="btn topcta">Check a wallet</Link>}
             <details className="mnav" ref={mnav}>
               <summary><span className="m-o">Menu</span><span className="m-c">Close</span></summary>
@@ -236,6 +235,8 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
                   <h5>Site</h5>
                   <Link to="/docs">Docs</Link>
                   <Link to="/roadmap">Roadmap</Link>
+                  <a href={GITHUB_URL} rel="noopener">GitHub</a>
+                  {X_URL && <a href={X_URL} rel="noopener">X</a>}
                 </div>
               </div>
             </details>

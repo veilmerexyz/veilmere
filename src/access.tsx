@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MERE_CA } from './site.ts'
 import { connectWallet } from './wallet.ts'
 import { loginMessage, type Tier, type TierLimits } from '../core/access.ts'
@@ -30,6 +30,14 @@ export function AccessPanel() {
   const [open, setOpen] = useState(false)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const box = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false) }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close) }
+  }, [open])
   if (!MERE_CA) return null
 
   async function connect() {
@@ -57,17 +65,19 @@ export function AccessPanel() {
     setS(null)
   }
   return (
-    <span className="acct">
-      <button className="chip" onClick={() => setOpen(!open)}>
+    <span className="acct" ref={box}>
+      <button className="chip" aria-expanded={open} onClick={() => setOpen(!open)}>
         {s ? `${s.me.tier} ${s.me.address.slice(0, 6)}` : 'Holder access'}
       </button>
       {open && (
-        <div className="pop">
+        <div className="pop acct-pop">
           {!s ? (
             <>
-              <p className="note" style={{ marginTop: 0 }}>Sign a message to prove you hold MERE. No gas, no deposit, nothing leaves your wallet.</p>
-              <button disabled={busy} onClick={() => void connect()}>{busy ? 'Waiting for wallet' : 'Sign in'}</button>
+              <h4>Holder access</h4>
+              <p>Holding MERE raises your API and batch limits. Sign one message to show the wallet is yours. It costs no gas and moves nothing.</p>
+              <button disabled={busy} onClick={() => void connect()}>{busy ? 'Waiting for wallet' : 'Connect and sign'}</button>
               {err && <p className="err">{err}</p>}
+              <Link to="/access" className="acct-more">What each tier gets</Link>
             </>
           ) : (
             <>
