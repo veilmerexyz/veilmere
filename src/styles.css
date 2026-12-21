@@ -1383,3 +1383,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 
 /* a tap never leaves a ring behind; keyboard focus still shows one, drawn on the control's own edge */
 :focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Exposure fixes: title and points share a row, the step and its limit run full width ---------- */
+.fixrow > p { grid-column: 1 / -1; margin: 0; }
+.fixrow .fp { font-variant-numeric: tabular-nums; }
+
+/* Reveal fix list: on a phone each problem becomes a block instead of four squeezed columns */
+@media (max-width: 760px) {
+  .fixtab thead { display: none; }
+  .fixtab, .fixtab tbody, .fixtab tr, .fixtab td { display: block; width: auto; }
+  .fixtab tr { padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+  .fixtab td { padding: var(--s1) 0; border: 0; text-align: left; }
+  .fixtab td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-13); color: var(--mute); margin-bottom: 2px; }
+  .fixtab td.r .btn { margin-top: var(--s2); }
+}

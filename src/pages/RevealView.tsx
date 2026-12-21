@@ -37,14 +37,14 @@ export function RevealView({ r, sample }: { r: RevealResult; sample?: boolean })
 
       <Win title="Fix list" right="what you can do from here">
         <div className="tw">
-          <table className="stag">
+          <table className="stag fixtab">
             <thead><tr><th>Problem</th><th>Step</th><th>Does not fix</th><th /></tr></thead>
             <tbody>
               {[...fixesFor(r.score.factors), { factor: 'Token approvals', points: 0, step: 'Revoke unlimited approvals and approvals to spenders you do not recognize, so no contract can move your tokens without you.', limit: 'An approval that was already used cannot be undone.', action: { label: 'Check approvals', to: `/approvals?a=${r.address}` } }].map((f) => (
                 <tr key={f.factor}>
                   <td style={{ fontWeight: 500 }}>{f.factor}{f.points > 0 && <span className="dim"> +{f.points}</span>}</td>
-                  <td style={{ whiteSpace: 'normal' }}>{f.step}</td>
-                  <td className="dim" style={{ whiteSpace: 'normal' }}>{f.limit}</td>
+                  <td data-l="Step" style={{ whiteSpace: 'normal' }}>{f.step}</td>
+                  <td data-l="Does not fix" className="dim" style={{ whiteSpace: 'normal' }}>{f.limit}</td>
                   <td className="r">{f.action && <Link to={f.action.to} className="btn ghost">{f.action.label}</Link>}</td>
                 </tr>
               ))}
