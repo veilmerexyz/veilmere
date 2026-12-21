@@ -212,16 +212,10 @@ function Hero() {
       <div className="wrap">
         <div>
           <h1 id="hm-h1"><span className="hm-l"><span>Privacy control</span></span><span className="hm-l"><span>for Robinhood Chain.</span></span></h1>
-          <p className="hm-sub">Wallet privacy tooling for Robinhood Chain: exposure analysis, one-time receiving addresses and approval management.</p>
+          <p className="hm-sub">See what any address gives away, get paid at one-time addresses, and close the token approvals you no longer need.</p>
           <div className="hm-acts">
             <Link to="/reveal" className="btn lg">Check a wallet</Link>
             <Link to="/receive" className="btn lg ghost">Create a pay link</Link>
-          </div>
-          <p className="hm-note">The record beside this text is an illustrative sample. Its addresses and amounts are made up.</p>
-          <div className="hm-legend" aria-hidden="true">
-            <span><i className="y" />Exposed to anyone</span>
-            <span><i className="b" />A link an observer could no longer make</span>
-            <span><i className="p" />Still public either way</span>
           </div>
         </div>
         <Record />
@@ -277,12 +271,14 @@ function Exposes() {
   return (
     <section ref={ref} className={`hm-sec hm-exp ${held ? 'held' : ''}`} id="exposes" aria-labelledby="hm-exp">
       <div className="wrap hm-split hold">
-        <div className="hm-stick dots" onPointerMove={dotLight}>
+        <div className="hm-stick">
           <h2 className="hm-h2" id="hm-exp">What one address tells a stranger</h2>
           <p className="hm-lede">No hacking involved. Each line is read straight from the public chain by anyone who has the address.</p>
           {held && <>
-            <div className="hm-count" aria-hidden="true"><span key={s} className="n">{s}</span></div>
-            <p className="hm-count-l" aria-hidden="true">of {LEAKS.length} facts read so far, from one address</p>
+            <div className="hm-prog" aria-hidden="true">
+              <span className="hm-prog-bar">{LEAKS.map((l, i) => <i key={l[0]} className={i < s ? 'on' : ''} />)}</span>
+              <span>{s} of {LEAKS.length} facts read from one address</span>
+            </div>
           </>}
         </div>
         <div className="exp-r">
@@ -321,7 +317,7 @@ const FILE: [string, string, string][] = [
 function Matters() {
   const words = 'One payment shows the payer'.split(' ')
   return (
-    <section className="hm-paper dots" aria-labelledby="hm-why">
+    <section className="hm-paper" aria-labelledby="hm-why">
       <div className="wrap hm-why-g">
         <div>
           <h2 className="hm-giant" id="hm-why">
@@ -399,7 +395,7 @@ function How() {
           <h2 className="hm-h2" id="hm-how">A fresh address for every payment</h2>
           <p>Veilmere uses ERC-5564 stealth addresses. The sender derives a new address that only you can spend from, then tells you where to look.</p>
         </div>
-        <div className="flow dots" onPointerMove={dotLight}>
+        <div className="flow">
           <svg className="wide" viewBox="0 0 1280 560" role="img" aria-label="ERC-5564 payment flow. The sender reads your meta-address from the registry, pays a derived one-time address and posts an announcement. You scan the announcements with your viewing key and sweep the funds, paying gas from a separate source.">
             <Edge id="e1" d="M180 262 C 240 262 240 88 300 88" label="reads your meta-address" lx={236} ly={160} {...p} />
             <Edge id="e2" d="M180 280 H760" sig label="sends funds" lx={470} ly={268} {...p} />
@@ -642,7 +638,6 @@ function Proof() {
         <div className="hm-tests">
           <h3>Covered by the test suite</h3>
           <ul>{TESTED.map((t, i) => <li key={t} style={ix(i)}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5" pathLength={1} /></svg>{t}</li>)}</ul>
-          <p className="hm-stmt"><b>Not audited.</b> No outside firm has reviewed this code. Start with a small amount and read what you sign.</p>
         </div>
       </div>
     </section>
@@ -749,7 +744,6 @@ const FAQ: [string, string][] = [
   ['Who pays gas to sweep?', 'You do, and it must come from a separate source. Gas sent from your main wallet ties the two together.'],
   ['Do I need to connect a wallet to check exposure?', 'No. Reveal reads public data for any address you paste.'],
   ['Does anyone see which addresses I check?', 'Yes. Lookups go through this site\'s server or the public Robinhood Chain RPC, and both see your IP address and the addresses you check. A mode that uses your own RPC is planned.'],
-  ['Is it audited?', 'No. Treat it as unaudited software and start with small amounts.'],
 ]
 
 function Questions() {
@@ -797,7 +791,7 @@ function CloseArt({ on }: { on: boolean }) {
 function Close() {
   const [ref, st] = useReveal<HTMLElement>(0.25)
   return (
-    <section ref={ref} className={`hm-close dots ${st}`} aria-labelledby="hm-close" onPointerMove={dotLight}>
+    <section ref={ref} className={`hm-close ${st}`} aria-labelledby="hm-close">
       <div className="wrap hm-close-g">
         <div>
           <h2 id="hm-close">Start with what your wallet shows today.</h2>

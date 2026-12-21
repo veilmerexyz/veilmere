@@ -157,7 +157,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .search { position: relative; display: flex; align-items: center; }
 .search input { width: 260px; min-height: 40px; padding-right: 40px; background: var(--ink-1); font-size: var(--fs-14); }
 .search kbd { position: absolute; right: 10px; pointer-events: none; }
-.blockno { font: 400 var(--fs-13)/1 var(--mono); color: var(--mute); white-space: nowrap; }
+.blockno { font: 400 var(--fs-13)/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
 .xl { min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--s2); color: var(--dim); font-size: var(--fs-15); }
 .topcta { min-height: 40px; padding: 0 var(--s4); font-size: var(--fs-14); }
 .mnav { display: none; position: relative; }
@@ -1338,3 +1338,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .hf-w mark { font-family: var(--sans); font-size: var(--fs-14); white-space: normal; }
 .hf-a { font: 400 var(--fs-14)/1.4 var(--mono); color: var(--p-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .hm-file li { grid-template-columns: 48px minmax(0, 1fr); } .hf-a { grid-column: 2; } }
+
+/* ---------- Home: quiet progress for the held facts ---------- */
+.hm-prog { margin-top: var(--s10); display: grid; gap: var(--s3); font-size: var(--fs-15); color: var(--dim); font-variant-numeric: tabular-nums; }
+.hm-prog-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s1); max-width: 240px; }
+.hm-prog-bar i { height: 4px; border-radius: 2px; background: var(--line-2); transition: background-color 240ms var(--out); }
+.hm-prog-bar i.on { background: var(--mark); }

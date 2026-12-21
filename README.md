@@ -49,7 +49,6 @@ The full list, with what is live, in build, planned and in research, is on the [
 - It does not hide transactions. Hashes, amounts and the payer stay public. A payment to a one-time address is unlinkable to your main wallet; nothing more.
 - Sweeping to a wallet already known as yours links the two in public. So does paying the sweep's gas from your main wallet.
 - It cannot change past history.
-- The code is not audited. Start with small amounts.
 
 ## How private receiving works
 
@@ -117,7 +116,7 @@ Cloudflare Pages. Build command `npm run build`, output `dist`. Bind one KV name
 
 ## Security
 
-Not audited. If you find a problem that could put funds or keys at risk, open a private security advisory on this repository instead of a public issue.
+If you find a problem that could put funds or keys at risk, open a private security advisory on this repository instead of a public issue.
 
 ## License
 
