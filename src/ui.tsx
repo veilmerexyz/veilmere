@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { APP_HOST, MERE_CA, X_URL } from './site.ts'
+import { APP_HOST, GITHUB_URL, MERE_CA, X_URL } from './site.ts'
 const AccessPanel = lazy(() => import('./access.tsx').then((m) => ({ default: m.AccessPanel })))
 import { Mark } from './Logo.tsx'
 import { routeFor } from './routes.ts'
@@ -253,7 +253,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
               <p>Privacy control for Robinhood Chain.</p>
             </div>
             {MENUS.slice(0, 2).map(([n, items]) => <div key={n}><h4>{n}</h4>{items.map((i) => <Link key={i.to} to={i.to}>{i.label}</Link>)}</div>)}
-            <div><h4>Resources</h4><Link to="/docs">Docs</Link><Link to="/api">API and MCP</Link><Link to="/agents">Agents</Link><Link to="/tokens">Token pages</Link><Link to="/whales">Whale feed</Link><Link to="/access">Holder access</Link><Link to="/changelog">Changelog</Link><Link to="/roadmap">Roadmap</Link>{X_URL && <a href={X_URL}>X</a>}</div>
+            <div><h4>Resources</h4><Link to="/docs">Docs</Link><Link to="/api">API and MCP</Link><Link to="/agents">Agents</Link><Link to="/tokens">Token pages</Link><Link to="/whales">Whale feed</Link><Link to="/access">Holder access</Link><Link to="/changelog">Changelog</Link><Link to="/roadmap">Roadmap</Link><a href={GITHUB_URL} rel="noopener">GitHub</a>{X_URL && <a href={X_URL} rel="noopener">X</a>}</div>
           </div>
         </div>
       </footer>
