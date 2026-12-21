@@ -1,0 +1,71 @@
+{
+ "address": "0x8bF780a819C86F0162b842568b6Cb1C40f578146",
+ "type": "contract",
+ "block": 141031357,
+ "eth": "0",
+ "txCount": 1,
+ "holdings": [
+  {
+   "symbol": "TSLA",
+   "name": "Tesla",
+   "token": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+   "balance": "38.399491",
+   "price": 374.435,
+   "valueUsd": 14378.113487510855
+  }
+ ],
+ "usdg": "35226.01",
+ "weth": "0",
+ "stockValueUsd": 14378.113487510855,
+ "firstSource": {
+  "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "block": 94348269,
+  "tx": "0x147ef557844816032ea8271d7527ff52e686cb2ebcb61665f518eb06f3f592c3",
+  "from": "0x22C025FB2b782491b90b1411eD4BDd038a6E2717",
+  "kind": "contract",
+  "label": null
+ },
+ "sources": [
+  {
+   "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "block": 94348269,
+   "tx": "0x147ef557844816032ea8271d7527ff52e686cb2ebcb61665f518eb06f3f592c3",
+   "from": "0x22C025FB2b782491b90b1411eD4BDd038a6E2717",
+   "kind": "contract",
+   "label": null
+  }
+ ],
+ "links": [
+  {
+   "address": "0x22C025FB2b782491b90b1411eD4BDd038a6E2717",
+   "label": "Unlabeled contract",
+   "relation": "first inbound USDG transfer"
+  }
+ ],
+ "score": {
+  "value": 45,
+  "max": 100,
+  "factors": [
+   {
+    "label": "Stock token holdings readable",
+    "points": 20,
+    "evidence": "1 stock token held"
+   },
+   {
+    "label": "Position size visible",
+    "points": 15,
+    "evidence": "Stock value above $10,000"
+   },
+   {
+    "label": "First source is a contract",
+    "points": 10,
+    "evidence": "Unlabeled contract"
+   }
+  ]
+ },
+ "coverage": [
+  "Only tokens held now are checked for first source. Native ETH funding is not traced.",
+  "Known labels come from a small free list (Robinhood Chain docs and the stock token registry).",
+  "Some history lookups hit the RPC limit and were skipped."
+ ]
+}

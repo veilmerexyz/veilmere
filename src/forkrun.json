@@ -1,0 +1,14 @@
+{
+  "note": "From a Hardhat fork of Robinhood Chain mainnet, live announcer bytecode",
+  "link": "veilmere.xyz/pay#03202c88922971168ad37cf...",
+  "stealthAddress": "0x9269A67114EF100663AFcF2e886b40dc6e8Aaf53",
+  "ephemeralPublicKey": "0x0202559bbc3f467e75e84bb5a07f2af788ceca1084527d02c5eef4f5c5f25cf249",
+  "viewTag": "0x65",
+  "transferHash": "0x3b05cbd842642dc2643e028a9375d3134b3e750e2a3d2641e9c6d1d7f990cef3",
+  "announceHash": "0x554b1c82dac6a1a18d078fa1a3161ae79131f84de887bc935bd07864e7ddd150",
+  "announcer": "0x55649E01B5Df198D18D95b5cc5051630cfD45564",
+  "found": 2,
+  "foundAddress": "0x9269A67114EF100663AFcF2e886b40dc6e8Aaf53",
+  "foundBlock": 141093572,
+  "swept": "1 ETH minus gas to 0x000000000000000000000000000000000000dEaD"
+}

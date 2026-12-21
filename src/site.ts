@@ -1,0 +1,9 @@
+// Public site constants. Set the real values before launch.
+export const SITE_URL = 'https://veilmere.xyz'
+// Contract address of MERE on Pons (Robinhood Chain). Leave empty until it exists.
+export const MERE_CA: string = ''
+export const EXPLORER = 'https://robinhoodchain.blockscout.com'
+export const X_URL: string = ''
+// Set to the app hostname (for example 'app.veilmere.xyz') to serve the tools from a subdomain.
+// Empty means the tools live under /app on the same host.
+export const APP_HOST: string = ''
