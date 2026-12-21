@@ -1,12 +1,31 @@
+<p align="center">
+  <img src="public/og.png" alt="Veilmere: privacy control for Robinhood Chain" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://veilmere.xyz">Website</a> &nbsp;&nbsp;
+  <a href="https://veilmere.xyz/reveal">Check a wallet</a> &nbsp;&nbsp;
+  <a href="https://veilmere.xyz/docs">Docs</a> &nbsp;&nbsp;
+  <a href="https://veilmere.xyz/roadmap">Roadmap</a> &nbsp;&nbsp;
+  <a href="https://veilmere.xyz/api">API and MCP</a>
+</p>
+
 # Veilmere
 
 Wallet privacy tools for Robinhood Chain (chain id 4663).
 
-A public chain lets anyone who learns one of your addresses read its balance, where its first funds came from, who pays it and who it pays. Veilmere shows you that exposure and gives you tools to limit what the next payment reveals.
-
-Site: [veilmere.xyz](https://veilmere.xyz)
+Anyone who learns one of your addresses can read its balance, where its first funds came from, who pays it and who it pays. Veilmere shows you that exposure and gives you tools to limit what the next payment reveals. Keys stay in your browser, and no account is needed.
 
 ## What it does
+
+| Part | Question it answers | Tools |
+| --- | --- | --- |
+| Exposure | What can a stranger learn from my wallet? | Reveal, Compare, Batch Reveal, Exposure fixes, Share card, Track |
+| Receiving | How do I get paid without listing it under my wallet? | Receive, Pay pages, Account, View key, Send, Payroll, Contacts, Portfolio, Key Vault |
+| Permissions | Who can move my tokens? | Approvals |
+| Leaks | What gives me away by accident? | Pre-send check |
+
+### In more detail
 
 **Exposure.** See what a stranger can read about any address.
 - Reveal: holdings, where the first funds came from and an exposure score, with one concrete step for each reason the score is high.
