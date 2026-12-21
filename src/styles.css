@@ -1355,3 +1355,22 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .ca-copy.wide { display: flex; width: 100%; margin-bottom: var(--s2); padding: var(--s3); white-space: normal; text-align: left; }
 .ca-copy.wide .ca-v { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
 @media (max-width: 1100px) { .top .right > .ca-copy { display: none; } }
+
+/* ---------- Phone menu: a full sheet under the header, not a floating box ---------- */
+.mnav .m-c { display: none; }
+.mnav[open] .m-o { display: none; }
+.mnav[open] .m-c { display: inline; }
+@media (max-width: 1100px) {
+  .mnav { position: static; }
+  .mnav > div { position: absolute; top: 100%; left: 0; right: 0; width: auto; height: calc(100dvh - var(--nav-h)); max-height: none; padding: var(--s2) var(--s5) var(--s12); background: var(--ink-0); border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; overflow-y: auto; overscroll-behavior: contain; }
+  .mnav[open] > div { animation: m-sheet 200ms var(--out); }
+  .mnav > div > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+  .mnav > div > div > h5 { grid-column: 1 / -1; }
+  .mnav h5 { padding: var(--s5) 0 var(--s2); }
+  .mnav a { padding: 12px 0; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-17); border-radius: 0; }
+  .mnav > div > div:last-child { border-bottom: 0; }
+  .mnav .ca-copy.wide { margin: var(--s4) 0 var(--s2); }
+  html:has(.mnav[open]) { overflow: hidden; }
+}
+@keyframes m-sheet { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mnav[open] > div { animation: none; } }

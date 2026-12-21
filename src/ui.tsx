@@ -200,6 +200,9 @@ function Search() {
 }
 
 export function Shell({ path, children }: { path: string; children: ReactNode }) {
+  const mnav = useRef<HTMLDetailsElement>(null)
+  // close the phone menu after a link in it is followed
+  useEffect(() => { if (mnav.current) mnav.current.open = false }, [path])
   const s = useStats()
   return (
     <>
@@ -219,8 +222,8 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
             {MERE_CA && <Suspense fallback={null}><AccessPanel /></Suspense>}
             {X_URL && <a href={X_URL} className="xl">X</a>}
             {path !== '/reveal' && <Link to="/reveal" className="btn topcta">Check a wallet</Link>}
-            <details className="mnav">
-              <summary>Menu</summary>
+            <details className="mnav" ref={mnav}>
+              <summary><span className="m-o">Menu</span><span className="m-c">Close</span></summary>
               <div>
                 {MERE_CA && <CaCopy wide />}
                 {MENUS.map(([n, items]) => (
@@ -229,9 +232,11 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
                     {items.map((i) => <Link key={i.to} to={i.to} current={i.to === path}>{i.label}</Link>)}
                   </div>
                 ))}
-                <h5>Site</h5>
-                <Link to="/docs">Docs</Link>
-                <Link to="/roadmap">Roadmap</Link>
+                <div>
+                  <h5>Site</h5>
+                  <Link to="/docs">Docs</Link>
+                  <Link to="/roadmap">Roadmap</Link>
+                </div>
               </div>
             </details>
           </div>
