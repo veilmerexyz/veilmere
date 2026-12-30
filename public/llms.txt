@@ -1,0 +1,18 @@
+# Veilmere
+
+> Privacy control for BNB Chain (chain id 56): see what a wallet exposes, receive at one-time addresses (ERC-5564), and review token approvals.
+
+Public chain history cannot be erased. One-time addresses keep a payment off your main wallet; the amount, the paying wallet and the transaction stay public.
+
+## Use it
+- [Reveal](https://veilmere.xyz/reveal): what one address exposes, with an exposure score
+- [Receive](https://veilmere.xyz/receive): create keys and a pay link
+- [Send](https://veilmere.xyz/send): pay a pay link or meta-address
+- [Approvals](https://veilmere.xyz/approvals): see and revoke allowances from your own wallet
+- [Roadmap](https://veilmere.xyz/roadmap): what is live, in build, planned and in research
+
+## For developers and agents
+- [Docs](https://veilmere.xyz/docs): API and protocol notes
+- MCP over HTTP: https://veilmere.xyz/mcp
+- MCP over stdio: `npx -y veilmere mcp`
+- [Source](https://github.com/veilmerexyz/veilmere)

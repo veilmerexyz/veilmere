@@ -1,0 +1,11 @@
+{
+  "specVersion": "1.0",
+  "host": { "displayName": "Veilmere" },
+  "entries": [
+    {
+      "identifier": "urn:air:veilmere.xyz:mcp:veilmere",
+      "type": "application/mcp-server-card+json",
+      "url": "https://veilmere.xyz/server-card.json"
+    }
+  ]
+}

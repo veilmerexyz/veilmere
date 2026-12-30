@@ -1,0 +1,14 @@
+{
+  "note": "From a Hardhat fork of BNB Smart Chain mainnet, live announcer bytecode",
+  "link": "veilmere.xyz/pay#03792f88ba142a754fb655f...",
+  "stealthAddress": "0x65bABf639c41c1A358a05ec9D67e8A19eB77315F",
+  "ephemeralPublicKey": "0x02efee5691305218d8efde93b1d4e8d696aba20af8cf9ad2b71ebeccb43fef26dc",
+  "viewTag": "0x0f",
+  "transferHash": "0xeafc7e9c12f09ed94832db597409aa8184c50ff437cf88504ecd4c5dd6c84cd5",
+  "announceHash": "0xf650dfa8d26357d949124bad0dbf2a4ac5254b6c7e1d350bd363a1854885d7d9",
+  "announcer": "0x55649E01B5Df198D18D95b5cc5051630cfD45564",
+  "found": 2,
+  "foundAddress": "0x65bABf639c41c1A358a05ec9D67e8A19eB77315F",
+  "foundBlock": 142324754,
+  "swept": "1 BNB minus gas to 0x000000000000000000000000000000000000dEaD"
+}

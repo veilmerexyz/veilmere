@@ -1,0 +1,4 @@
+/read  /whales  301
+/build  /api  301
+/token-access  /access  301
+/*  /index.html  200
