@@ -24,6 +24,14 @@ A public address exposes its balances, funding history and counterparties to any
 
 Built on BNB Chain (chain id 56). No account is required, and keys stay in your browser.
 
+## VME
+
+VME is on BNB Chain.
+
+Contract: `0xcd6724133c747De70801240Ec4afbC51E7CB7777`
+
+[Trade on Flap](https://flap.sh/bnb/0xcd6724133c747De70801240Ec4afbC51E7CB7777)
+
 ## Check a wallet
 
 <a href="https://veilmere.xyz/reveal"><img src="docs/img/reveal.jpg" alt="Reveal" width="100%"></a>
