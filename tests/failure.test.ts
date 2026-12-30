@@ -54,7 +54,7 @@ test('Reveal and Approvals endpoints answer with JSON, not a hang, when the RPC 
   try {
     for (const path of [`/reveal/${ADDR}`, `/approvals/${ADDR}`]) {
       const t = Date.now()
-      const res = await handleApi(new Request(`http://x${path}`), { RPC_URL: 'http://rpc.invalid' })
+      const res = await handleApi(new Request(`http://x${path}`), { BSC_RPC_URL: 'http://rpc.invalid' })
       assert.ok(res, path)
       assert.ok(Date.now() - t < 20_000, `${path} ended`)
       const body = (await res.json()) as { error?: string; message?: string; coverage?: string[] }
